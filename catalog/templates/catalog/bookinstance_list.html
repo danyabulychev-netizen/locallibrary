@@ -1,0 +1,14 @@
+{% extends "base_generic.html" %}
+
+{% block content %}
+  <h1>Book Copies List</h1>
+  {% if bookinstance_list %}
+    <ul>
+      {% for copy in bookinstance_list %}
+        <li>{{ copy.book.title }} ({{ copy.id }}) — {{ copy.get_status_display }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>There are no book copies in the library.</p>
+  {% endif %}
+{% endblock %}

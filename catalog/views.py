@@ -1,6 +1,6 @@
 from django.shortcuts import render
 from django.views import generic
-from catalog.models import Author, Book, BookInstance, Genre
+from catalog.models import Author, Book, BookInstance, Genre, Language
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 import datetime
 from django.contrib.auth.decorators import login_required, permission_required
@@ -140,3 +140,38 @@ class BookDelete(PermissionRequiredMixin, DeleteView):
             return HttpResponseRedirect(
                 reverse("book-delete", kwargs={"pk": self.object.pk})
             )
+
+class BookInstanceListView(generic.ListView):
+    model = BookInstance
+    paginate_by = 10
+
+
+class GenreListView(generic.ListView):
+    model = Genre
+    paginate_by = 10
+
+
+class LanguageListView(generic.ListView):
+    model = Language
+    paginate_by = 10
+
+
+class GenreCreate(PermissionRequiredMixin, CreateView):
+    model = Genre
+    fields = ['name']
+    permission_required = 'catalog.add_genre'
+    success_url = reverse_lazy('genres')
+
+
+class LanguageCreate(PermissionRequiredMixin, CreateView):
+    model = Language
+    fields = ['name']
+    permission_required = 'catalog.add_language'
+    success_url = reverse_lazy('languages')
+
+
+class BookInstanceCreate(PermissionRequiredMixin, CreateView):
+    model = BookInstance
+    fields = ['book', 'imprint', 'due_back', 'borrower', 'status']
+    permission_required = 'catalog.add_bookinstance'
+    success_url = reverse_lazy('bookinstances')
