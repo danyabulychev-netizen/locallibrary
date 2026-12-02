@@ -38,11 +38,18 @@
                 <li><a href="{% url 'login' %}?next={{ request.path }}">Login</a></li>
               {% endif %}
 
-              {% if user.is_staff %}
+                            {% if user.is_staff %}
                 <hr />
                 <li>Staff</li>
                 <li><a href="{% url 'all-borrowed' %}">All borrowed</a></li>
+                {% if perms.catalog.add_author %}
+                  <li><a href="{% url 'author-create' %}">Create author</a></li>
+                {% endif %}
+                {% if perms.catalog.add_book %}
+                  <li><a href="{% url 'book-create' %}">Create book</a></li>
+                {% endif %}
               {% endif %}
+
             </ul>
           {% endblock %}
         </div>

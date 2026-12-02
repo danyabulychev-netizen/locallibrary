@@ -14,4 +14,29 @@
     {% endfor %}
     </dl>
   </div>
+
+      {% if perms.catalog.change_author or perms.catalog.delete_author %}
+  <hr />
+  <ul class="sidebar-nav">
+    {% if perms.catalog.change_author %}
+      <li><a href="{% url 'author-update' author.id %}">Update author</a></li>
+    {% endif %}
+    {% if not author.book_set.all and perms.catalog.delete_author %}
+      <li><a href="{% url 'author-delete' author.id %}">Delete author</a></li>
+    {% endif %}
+  </ul>
+  {% endif %}
+
+      {% if perms.catalog.change_book or perms.catalog.delete_book %}
+  <hr />
+  <ul class="sidebar-nav">
+    {% if perms.catalog.change_book %}
+      <li><a href="{% url 'book-update' book.id %}">Update book</a></li>
+    {% endif %}
+    {% if not book.bookinstance_set.all and perms.catalog.delete_book %}
+      <li><a href="{% url 'book-delete' book.id %}">Delete book</a></li>
+    {% endif %}
+  </ul>
+  {% endif %}
+
 {% endblock %}
